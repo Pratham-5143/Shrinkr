@@ -2,6 +2,8 @@
 
 Shrinkr is an educational URL shortener built for the Ascent Labs Web Development and Designing internship, Level 2 Task 4. It creates shareable short links, redirects visitors to their destinations, and counts successful redirects.
 
+**Live demo:** [https://shrinkr-fawn.vercel.app/](https://shrinkr-fawn.vercel.app/)
+
 > **Responsible use:** Use Shrinkr to share legitimate links. Malicious, deceptive, abusive, or unlawful links are not allowed. URL checks reduce obvious risks but do not detect phishing or malware. This is an internship project, not a production-grade public shortening service with comprehensive abuse detection.
 
 ## Features
