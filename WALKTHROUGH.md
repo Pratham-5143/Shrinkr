@@ -17,8 +17,8 @@ The destination is never fetched by the Shrinkr backend; it is sent to the visit
 - `public/index.html`: accessible form, dashboard, navigation and footer.
 - `public/css/style.css`: responsive layout, colors, theme variants, focus states and reduced-motion rules.
 - `public/js/app.js`: browser identifier, API calls, form submission, safe DOM rendering, copy feedback, search/sort, theme and dashboard refresh.
-- `src/app.js`: Express app factory, API endpoints, rate limiter, redirection and error handling. `createApp()` accepts model/connection dependencies so API behavior can be tested with mocks.
-- `src/index.js`: exports the Express app for Vercel's Express runtime.
+- `src/app.js`: Express app, app factory, API endpoints, rate limiter, redirection and error handling. `createApp()` accepts model/connection dependencies so API behavior can be tested with mocks; the module also exports a ready-to-run app for Vercel.
+- `src/index.js`: re-exports the same Express app for Vercel's Express runtime.
 - `server.js`: loads local `.env` values and starts the Express listener.
 - `src/config/database.js`: reuses a Mongoose connection promise/cache across warm function invocations.
 - `src/models/Url.js`: schema, timestamps, required fields and unique `shortCode` index.
