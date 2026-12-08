@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Shrinkr turns long links into short stories. Create, share and track your links.">
+  <title>Shrinkr — Long Links. Short Stories.</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Shrinkr home">
+      <span class="brand-mark" aria-hidden="true">s</span><span>Shrinkr</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="#your-links">Your links</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE LINK STUDIO</span>
+        <h1 id="hero-title">Long links.<br><span>Short stories.</span></h1>
+        <p class="hero-description">Make your links easier to share, easier to remember, and a little more you.</p>
+      </div>
+      <form class="shorten-form" id="shorten-form" novalidate>
+        <label for="long-url">Paste your long URL</label>
+        <div class="url-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg>
+          <input id="long-url" name="originalUrl" type="url" inputmode="url" placeholder="https://example.com/a/very/long/link" autocomplete="url" maxlength="2048" required aria-describedby="form-error">
+          <button class="shorten-button" type="submit"><span>Shorten link</span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="form-bottom">
+          <div class="custom-code-wrap">
+            <label for="custom-code">Make it yours <span>(optional)</span></label>
+            <div class="custom-code-input"><span aria-hidden="true">shrinkr/</span><input id="custom-code" name="customCode" type="text" minlength="3" maxlength="30" pattern="[A-Za-z0-9_-]{3,30}" placeholder="your-custom-code" autocomplete="off"></div>
+          </div>
+          <p class="form-hint">3–30 letters, numbers, - or _</p>
+        </div>
+        <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <section class="result-card" id="result-card" aria-live="polite" hidden>
+        <div class="result-icon" aria-hidden="true">✓</div>
+        <div class="result-copy">
+          <span class="eyebrow">YOUR SHORT LINK IS READY</span>
+          <a id="result-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <p id="result-original"></p>
+        </div>
+        <div class="result-actions">
+          <button class="button button-dark" id="copy-result" type="button">Copy link</button>
+          <a class="button button-quiet" id="open-result" href="#" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="dashboard" id="your-links" aria-labelledby="links-title">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR CORNER OF THE INTERNET</span><h2 id="links-title">Link dashboard<span class="heading-period">.</span></h2></div>
+        <button class="button button-refresh" id="refresh-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.64 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.36-3"/></svg><span>Refresh stats</span></button>
+      </div>
+      <div class="stats-grid" aria-live="polite">
+        <article class="stat-card"><span class="stat-label">LINKS CREATED</span><strong id="total-links">—</strong><span class="stat-foot">in your collection</span></article>
+        <article class="stat-card stat-card-accent"><span class="stat-label">TOTAL CLICKS</span><strong id="total-clicks">—</strong><span class="stat-foot">successful redirects</span></article>
+        <article class="stat-card"><span class="stat-label">MOST VISITED</span><strong class="most-visited" id="most-visited">—</strong><span class="stat-foot" id="most-visited-count">your top-performing link</span></article>
+      </div>
+      <div class="links-toolbar">
+        <div><h3>All your links</h3><span class="links-count" id="links-count">Loading…</span></div>
+        <div class="toolbar-controls">
+          <label class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="visually-hidden">Search links</span><input id="search-input" type="search" placeholder="Search links…"></label>
+          <label class="sort-label"><span class="visually-hidden">Sort links</span><select id="sort-select"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="most">Most clicks</option><option value="least">Least clicks</option></select></label>
+        </div>
+      </div>
+      <div class="links-list" id="links-list" aria-live="polite">
+        <div class="loading-state"><span class="spinner" aria-hidden="true"></span><span>Getting your links…</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">s</span><span>Shrinkr</span></a>
+    <p>Made for sharing good things. <span>Powered by Node.js, Express & MongoDB.</span></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
