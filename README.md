@@ -222,35 +222,5 @@ Still requires manual verification with your own MongoDB Atlas database:
 
 No live database credentials, screenshots, or deployment are included.
 
-## Vercel deployment
 
-The current Vercel Express guide supports zero-configuration Express deployments. `src/index.js` is the recognized `src/index.js` entry and exports the Express app, while `server.js` is used only for local startup. Vercel serves files from `public/` through its CDN; `express.static()` is used for local development. No `vercel.json` is needed for this layout.
 
-1. Verify the Atlas database user, its database permissions, and Atlas Network Access. Vercel must be able to reach Atlas; use a supported static egress/private-network option where available, or consciously accept the wider exposure of an Atlas `0.0.0.0/0` allow rule for this educational demo. A broad allow rule is not a substitute for a strong database user password and least-privilege access.
-2. Import this repository into Vercel, or deploy it using the current Vercel CLI. Do not commit Vercel credentials.
-3. In Vercel **Project → Settings → Environment Variables**, set `MONGODB_URI` to the secret Atlas connection string and `BASE_URL` to the public HTTPS origin assigned to this Vercel project. Add them to the environments you intend to deploy (Production, and Preview only if needed). Do not use the literal local development default for production. `PORT` is only for local use.
-4. Save the settings and redeploy so the function receives the new environment. Test the homepage, `/api/health`, a created link, and the short link from a private window or another device. Confirm that the returned `shortUrl` uses the real deployment host.
-
-Official deployment guidance: [Express on Vercel](https://vercel.com/docs/frameworks/backend/express). Vercel's function filesystem must not be used as persistent URL storage; this app stores mappings in MongoDB Atlas.
-
-## Submission checklist
-
-- [ ] Public GitHub repository named `AscentLabs_Shrinkr`
-- [ ] Review README and walkthrough; remove no secrets into Git
-- [ ] Working MongoDB Atlas connection and protected environment variables
-- [ ] Working Vercel deployment and correct `BASE_URL`
-- [ ] Test short links in private browsing and on another device
-- [ ] Verify click counts, custom codes, duplicate handling, and HEAD behavior
-- [ ] Test desktop and mobile layouts
-- [ ] Add up to four genuine portfolio screenshots, if desired
-- [ ] Prepare a LinkedIn post with your actual screenshots/demo; tag Ascent Labs and include `#AscentLabs`
-- [ ] Complete the personal reflection in your own words
-- [ ] Practice the technical walkthrough
-
-No source push, deployment, social post, or internship submission is performed by this project setup.
-
-## Screenshots and future improvements
-
-**Screenshots:** Add genuine screenshots here after you run the application and verify it against your own database. None are included because no live app was available to capture.
-
-Possible future work: deletion and account recovery, a distributed rate-limit store, configurable link expiration, abuse reporting/review, improved public analytics, and integration tests against a dedicated test database.
